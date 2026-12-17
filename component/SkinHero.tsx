@@ -50,7 +50,7 @@ function VideoCard({ className, delay }: { className: string; delay: string }) {
         <a
           href="#appointment"
           aria-label="Book a consultation"
-          className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#f8f4ee] text-[22px] text-[#012b2a] no-underline transition-colors hover:bg-[#d4b06a] min-[521px]:h-[52px] min-[521px]:w-[52px] min-[901px]:h-[51px] min-[901px]:w-[51px] min-[901px]:text-[24px]"
+          className="max-sm:hidden grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#f8f4ee] text-[22px] text-[#012b2a] no-underline transition-colors hover:bg-[#d4b06a] min-[521px]:h-[52px] min-[521px]:w-[52px] min-[901px]:h-[51px] min-[901px]:w-[51px] min-[901px]:text-[24px]"
         >
           →
         </a>
