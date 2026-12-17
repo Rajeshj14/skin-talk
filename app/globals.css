@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Aboreto&family=Poppins:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { background: #f7f1f3; }
+
+/* Stops slide-in animations from ever causing sideways scroll (clip keeps sticky headers working) */
+html, body { overflow-x: clip; }
+
+/* ---------- Scroll reveal (see component/ScrollReveal.tsx) ---------- */
+:root { --reveal-distance: 32px; }
+@media (min-width: 768px) { :root { --reveal-distance: 64px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes reveal-left {
+    from { opacity: 0; transform: translate3d(calc(var(--reveal-distance) * -1), 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-right {
+    from { opacity: 0; transform: translate3d(var(--reveal-distance), 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translate3d(0, 28px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-zoom {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+
+  html.reveal-on [data-reveal]:not([data-revealed]) { opacity: 0; }
+  /* fill-mode "backwards": once finished, the element returns to its own styles,
+     so existing hover/transition effects keep working */
+  html.reveal-on [data-reveal][data-revealed] {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-delay: var(--reveal-delay, 0s);
+    animation-fill-mode: backwards;
+  }
+  html.reveal-on [data-reveal="left"][data-revealed] { animation-name: reveal-left; }
+  html.reveal-on [data-reveal="right"][data-revealed] { animation-name: reveal-right; }
+  html.reveal-on [data-reveal="up"][data-revealed] { animation-name: reveal-up; }
+  html.reveal-on [data-reveal="zoom"][data-revealed] { animation-name: reveal-zoom; }
+
+  /* Hero (first screen): plays immediately on page load, no JS needed, so no flash */
+  [data-intro] {
+    animation-duration: 1s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-delay: var(--reveal-delay, 0s);
+    animation-fill-mode: backwards;
+  }
+  [data-intro="left"] { animation-name: reveal-left; }
+  [data-intro="right"] { animation-name: reveal-right; }
+  [data-intro="up"] { animation-name: reveal-up; }
+  [data-intro="zoom"] { animation-name: reveal-zoom; }
+
+  [data-reveal-delay="1"] { --reveal-delay: 0.12s; }
+  [data-reveal-delay="2"] { --reveal-delay: 0.24s; }
+  [data-reveal-delay="3"] { --reveal-delay: 0.36s; }
+  [data-reveal-delay="4"] { --reveal-delay: 0.48s; }
+  [data-reveal-delay="5"] { --reveal-delay: 0.6s; }
+  [data-reveal-delay="6"] { --reveal-delay: 0.72s; }
+}
+
+@keyframes concern-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
